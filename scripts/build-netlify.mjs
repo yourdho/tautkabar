@@ -59,7 +59,11 @@ const { DEFAULT_TEMPLATES } = await import(
 
 const homeTpl =
   DEFAULT_TEMPLATES.find((t) => t.slug === "wahyu-riski") || DEFAULT_TEMPLATES[0];
-const siteOrigin = process.env.URL || "https://tautkabar.netlify.app";
+const siteOrigin =
+  process.env.URL ||
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : "https://tautkabar.vercel.app");
 const assetVersion = String(Math.floor(Date.now() / 1000));
 
 fs.writeFileSync(

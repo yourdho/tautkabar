@@ -1,3 +1,3 @@
-import { guest } from './app/guest/guest.js?v=4';
+import { guest } from './app/guest/guest.js?v=5';
 
 window.undangan = guest.init();

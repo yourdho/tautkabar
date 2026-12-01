@@ -385,14 +385,20 @@ export const guest = (() => {
             storage('comment').clear();
         }
 
-        window.addEventListener('load', () => {
+        const startPool = () => {
             pool.init(pageLoaded, [
                 'image',
                 'audio',
                 'libs',
                 'gif',
             ]);
-        });
+        };
+
+        if (document.readyState === 'complete') {
+            startPool();
+        } else {
+            window.addEventListener('load', startPool);
+        }
 
         return {
             util,

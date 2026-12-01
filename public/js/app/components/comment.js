@@ -2,7 +2,7 @@ import { gif } from './gif.js';
 import { card } from './card.js';
 import { like } from './like.js';
 import { util } from '../../common/util.js';
-import { pagination } from './pagination.js';
+import { pagination } from './pagination.js?v=2';
 import { dto } from '../../connection/dto.js';
 import { lang } from '../../common/language.js';
 import { storage } from '../../common/storage.js';
@@ -672,6 +672,9 @@ export const comment = (() => {
         pagination.init();
 
         comments = document.getElementById('comments');
+        if (!comments) {
+            return;
+        }
         comments.addEventListener('undangan.comment.show', show);
 
         owns = storage('owns');

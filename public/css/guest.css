@@ -1,0 +1,872 @@
+@import url("common.css");
+@import url("animation.css");
+
+html {
+    scrollbar-width: none !important;
+    -ms-overflow-style: none !important;
+}
+
+.with-scrollbar {
+    scrollbar-width: auto !important;
+    -ms-overflow-style: auto !important;
+}
+
+.font-esthetic {
+    font-family: 'Sacramento', cursive !important;
+}
+
+.font-arabic {
+    font-family: 'Noto Naskh Arabic', serif !important;
+}
+
+.img-center-crop {
+    width: 13rem;
+    height: 13rem;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: cover;
+}
+
+html[data-bs-theme="dark"] .btn-transparent {
+    background-color: rgba(var(--bs-dark-rgb), 0.5) !important;
+    backdrop-filter: blur(0.5rem);
+}
+
+html[data-bs-theme="light"] .btn-transparent {
+    background-color: rgba(var(--bs-light-rgb), 0.5) !important;
+    backdrop-filter: blur(0.5rem);
+}
+
+.loading-page {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1056;
+}
+
+html[data-bs-theme="light"] .color-theme-svg {
+    color: rgb(255, 255, 255);
+    background-color: var(--bs-light);
+}
+
+html[data-bs-theme="dark"] .color-theme-svg {
+    color: rgb(0, 0, 0);
+    background-color: var(--bs-dark);
+}
+
+html[data-bs-theme="light"] .bg-light-dark {
+    background-color: rgb(var(--bs-light-rgb));
+}
+
+html[data-bs-theme="dark"] .bg-light-dark {
+    background-color: rgb(var(--bs-dark-rgb));
+}
+
+html[data-bs-theme="light"] .bg-white-black {
+    background-color: rgb(var(--bs-white-rgb));
+}
+
+html[data-bs-theme="dark"] .bg-white-black {
+    background-color: rgb(var(--bs-black-rgb));
+}
+
+.bg-cover-home {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    mask-image: linear-gradient(0.5turn, transparent, black 40%, black 60%, transparent);
+}
+
+.width-loading {
+    width: 25%;
+}
+
+.cursor-pointer {
+    cursor: pointer;
+}
+
+@media screen and (max-width: 992px) {
+    .width-loading {
+        width: 50%;
+    }
+}
+
+@media screen and (max-width: 576px) {
+    .width-loading {
+        width: 75%;
+    }
+}
+
+svg {
+    display: block;
+    line-height: 0;
+    shape-rendering: geometricPrecision;
+    backface-visibility: hidden;
+}
+
+.svg-wrapper {
+    overflow: hidden !important;
+    transform: translateZ(0) !important;
+}
+
+.no-gap-bottom {
+    margin-bottom: -0.75rem !important;
+}
+/* Pilihan tema undangan */
+.invitation-cover {
+    width: min(27rem, calc(100% - 2rem));
+    margin: auto;
+    padding: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+#welcome .vh-100 {
+    padding-block: 1rem;
+}
+
+.cover-template-label {
+    margin: 1.1rem 0 0.35rem;
+    font-size: 0.8rem;
+}
+
+.cover-template-picker {
+    width: max-content;
+    max-width: 100%;
+    margin-inline: auto;
+    padding: 0.35rem 0.6rem;
+    border: 1px solid currentcolor;
+    border-radius: 0.5rem;
+    background-color: var(--invitation-paper, var(--bs-body-bg));
+    color: var(--invitation-ink, var(--bs-body-color));
+}
+
+[data-template="keraton"] {
+    --invitation-paper: #f4ead4;
+    --invitation-panel: #ebdcc0;
+    --invitation-ink: #3b2019;
+    --invitation-accent: #7a121d;
+    --invitation-gold: #c49a45;
+    --invitation-button-text: #fbf4e4;
+    --invitation-font: 'Sacramento', 'Cormorant Garamond', Georgia, serif;
+    --invitation-frame: 50% 50% 0.85rem 0.85rem;
+}
+
+[data-template="botani"] {
+    --invitation-paper: #f2f7ec;
+    --invitation-panel: #e2edda;
+    --invitation-ink: #252f22;
+    --invitation-accent: #345b38;
+    --invitation-button-text: #fff;
+    --invitation-font: Georgia, serif;
+    --invitation-frame: 48% 48% 12% 12%;
+}
+
+[data-template="mawar"] {
+    --invitation-paper: #fff4f6;
+    --invitation-panel: #f7e1e7;
+    --invitation-ink: #472c35;
+    --invitation-accent: #8c3756;
+    --invitation-button-text: #fff;
+    --invitation-font: 'Sacramento', 'Palatino Linotype', cursive;
+    --invitation-frame: 50%;
+}
+
+[data-template="senja"] {
+    --invitation-paper: #fff5e9;
+    --invitation-panel: #f5dec9;
+    --invitation-ink: #452b22;
+    --invitation-accent: #963f29;
+    --invitation-button-text: #fff;
+    --invitation-font: 'Palatino Linotype', Georgia, serif;
+    --invitation-frame: 0.75rem 2.5rem;
+}
+
+[data-template="mutiara"] {
+    --invitation-paper: #f5f8fc;
+    --invitation-panel: #e6ecf5;
+    --invitation-ink: #23344b;
+    --invitation-accent: #324b75;
+    --invitation-button-text: #fff;
+    --invitation-font: Georgia, serif;
+    --invitation-frame: 0.25rem;
+}
+
+[data-template="malam"] {
+    --invitation-paper: #182134;
+    --invitation-panel: #252f43;
+    --invitation-ink: #fcf1da;
+    --invitation-accent: #e8c47b;
+    --invitation-button-text: #202333;
+    --invitation-font: 'Palatino Linotype', Georgia, serif;
+    --invitation-frame: 42% 42% 0.5rem 0.5rem;
+}
+
+html[data-bs-theme="dark"][data-template]:not([data-template="klasik"], [data-template="malam"], [data-template="keraton"]) {
+    --invitation-paper: #1c2126;
+    --invitation-panel: #292f37;
+    --invitation-ink: #f6f1e9;
+    --invitation-accent: #f3c899;
+    --invitation-button-text: #241c17;
+}
+
+html[data-template]:not([data-template="klasik"]) {
+    #welcome,
+    #root .bg-white-black {
+        background-color: var(--invitation-paper);
+        color: var(--invitation-ink);
+    }
+
+    #root .bg-light-dark {
+        background-color: var(--invitation-panel);
+        color: var(--invitation-ink);
+    }
+
+    #root .color-theme-svg {
+        color: var(--invitation-paper);
+        background-color: var(--invitation-panel);
+    }
+
+    .invitation-cover {
+        border: 1px solid var(--invitation-accent);
+        border-radius: 1rem;
+        background-color: var(--invitation-panel);
+    }
+
+    .invitation-cover > img,
+    #home .img-center-crop {
+        border-radius: var(--invitation-frame) !important;
+        border-color: var(--invitation-accent) !important;
+    }
+
+    #welcome .font-esthetic,
+    #root .font-esthetic {
+        color: var(--invitation-accent);
+        font-family: var(--invitation-font) !important;
+    }
+
+    #welcome .btn,
+    #button-calendar {
+        background-color: var(--invitation-accent);
+        border-color: var(--invitation-accent);
+        color: var(--invitation-button-text);
+    }
+
+    #button-calendar:hover,
+    #welcome .btn:hover {
+        filter: brightness(0.9);
+    }
+}
+
+.without-aos [data-aos] {
+    opacity: 1 !important;
+    transform: none !important;
+    pointer-events: auto !important;
+}
+
+.bg-focus-outdoor {
+    object-position: 50% 42%;
+}
+
+.bg-focus-studio {
+    object-position: 50% 56%;
+}
+
+.cover-photo-focus {
+    object-position: 50% 25%;
+}
+
+.love-story-video {
+    aspect-ratio: 1 / 1;
+    max-height: 26rem;
+    object-fit: contain;
+    background-color: #000;
+}
+
+#gallery .carousel-item img {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    object-position: 50% 60%;
+}
+
+#gallery .carousel-item img.gallery-focus-outdoor {
+    object-position: 50% 54%;
+}
+
+#gallery .carousel-item img.gallery-focus-studio {
+    object-position: 50% 68%;
+}
+
+#gallery #carousel-image-two .carousel-item img {
+    aspect-ratio: 2 / 3;
+    object-fit: contain;
+    object-position: center;
+    background-color: var(--invitation-panel, rgba(var(--bs-secondary-rgb), 0.12));
+}
+
+#gallery #carousel-image-two .carousel-item img.gallery-focus-center {
+    object-fit: cover;
+    object-position: center;
+}
+
+#gallery .carousel-control-prev-icon,
+#gallery .carousel-control-next-icon {
+    background-color: rgba(0, 0, 0, 0.45);
+    border-radius: 50%;
+    background-size: 55% 55%;
+    padding: 1rem;
+}
+
+#gallery .carousel-indicators {
+    width: fit-content;
+    margin-inline: auto;
+    padding: 0.25rem 0.6rem;
+    border-radius: 999px;
+    background-color: rgba(0, 0, 0, 0.35);
+}
+
+#modal-image .modal-content {
+    background-color: transparent;
+    width: fit-content;
+    max-width: 100%;
+    margin-inline: auto;
+}
+
+#modal-image .modal-body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#show-modal-image {
+    width: auto !important;
+    max-width: 100%;
+    max-height: 85vh;
+    object-fit: contain;
+}
+
+html[data-bs-theme="dark"][data-template="botani"] {
+    --invitation-panel: #28392c;
+    --invitation-accent: #bdddaa;
+}
+
+html[data-bs-theme="dark"][data-template="mawar"] {
+    --invitation-panel: #412d37;
+    --invitation-accent: #f3becf;
+}
+
+html[data-bs-theme="dark"][data-template="senja"] {
+    --invitation-panel: #3e3029;
+    --invitation-accent: #ffc4a6;
+}
+
+html[data-bs-theme="dark"][data-template="mutiara"] {
+    --invitation-panel: #29374b;
+    --invitation-accent: #bed2f4;
+}
+
+/* Komposisi sampul per tema */
+#welcome > div { overflow-y: auto; }
+[data-template="botani"] .invitation-cover {
+    background-image: repeating-linear-gradient(115deg, transparent 0 21px, #70996b17 22px 23px);
+    border-radius: 9rem 9rem 1rem 1rem !important;
+    padding-top: 3.2rem;
+}
+[data-template="mawar"] .invitation-cover {
+    outline: 1px dashed var(--invitation-accent);
+    outline-offset: -0.6rem;
+    background-image: radial-gradient(ellipse at top left, #da839a55, transparent 45%), radial-gradient(ellipse at bottom right, #da839a55, transparent 45%);
+}
+[data-template="senja"] .invitation-cover {
+    border-radius: 0 3rem !important;
+    background-image: linear-gradient(165deg, #efaa6d55, transparent 46%, #b7614722);
+}
+[data-template="mutiara"] .invitation-cover {
+    border-radius: 0 !important;
+    border-block: 0.45rem double var(--invitation-accent) !important;
+}
+[data-template="mutiara"] #welcome .invitation-cover > h2:first-child {
+    font: 600 0.95rem/1.6 sans-serif !important;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+}
+[data-template="malam"] #welcome {
+    background-image: radial-gradient(circle at 50% 28%, #424052 0, transparent 67%);
+}
+[data-template="malam"] .invitation-cover {
+    outline: 1px solid var(--invitation-accent);
+    outline-offset: -0.55rem;
+    border-radius: 7rem 7rem 0 0 !important;
+    padding-top: 3rem;
+}
+@media (min-width: 700px) {
+    html:is([data-template="senja"], [data-template="mutiara"]) #welcome .invitation-cover {
+        display: grid !important;
+        width: min(51rem, 92vw);
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        column-gap: 2rem;
+    }
+    html:is([data-template="senja"], [data-template="mutiara"]) #welcome img {
+        grid-column: 1;
+        grid-row: 1 / span 6;
+        width: 100%;
+        height: 100%;
+        min-height: 17rem;
+        margin-bottom: 0 !important;
+    }
+    [data-template="mutiara"] #welcome img { grid-column: 2 !important; }
+}
+@media (max-height: 620px) {
+    #welcome .invitation-cover { padding-block: 1rem; }
+    #welcome .invitation-cover > img { width: 7rem; height: 7rem; }
+}
+
+/* Tema Keraton Joglo (Marun Beludru, Emas Antik & Perkamen Batik Kawung) */
+html[data-template="keraton"] {
+    color-scheme: light;
+
+    #loading {
+        background-color: #f4ead4 !important;
+        color: #3b2019 !important;
+    }
+
+    #loading .progress {
+        background-color: rgba(196, 154, 69, 0.28);
+        border: 1px solid rgba(196, 154, 69, 0.45);
+    }
+
+    #loading .progress-bar {
+        background: linear-gradient(90deg, #7a121d 0%, #c49a45 100%);
+    }
+
+    #welcome {
+        background: radial-gradient(circle at 50% 25%, #6e101c 0%, #3d070f 62%, #240409 100%) !important;
+    }
+
+    #welcome .invitation-cover {
+        position: relative;
+        overflow: hidden;
+        width: min(26.5rem, calc(100% - 1rem));
+        min-height: min(46.5rem, calc(100dvh - 1.5rem));
+        justify-content: center;
+        padding: clamp(7.25rem, 19vh, 10rem) clamp(1.35rem, 4vw, 2.1rem) clamp(4.75rem, 12vh, 6.25rem);
+        border: 2px solid #c49a45 !important;
+        outline: 1px solid rgba(196, 154, 69, 0.65);
+        outline-offset: -0.45rem;
+        border-radius: 1.25rem !important;
+        background-color: #f4ead4;
+        background-image:
+            radial-gradient(ellipse 84% 52% at 50% 50%, rgba(246, 237, 218, 0.8) 0%, rgba(246, 237, 218, 0.45) 58%, rgba(246, 237, 218, 0) 90%),
+            url("../assets/images/theme-keraton-bg.jpg");
+        background-position: center, center top;
+        background-size: 100% 100%, cover;
+        background-repeat: no-repeat;
+        box-shadow: 0 24px 60px rgba(18, 2, 5, 0.68);
+        color: #3b2019;
+    }
+
+    #welcome .invitation-cover > h2:first-child {
+        font-family: 'Cormorant Garamond', Georgia, serif !important;
+        font-size: 1.15rem !important;
+        font-weight: 700;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: #7a121d !important;
+        margin-bottom: 0.85rem !important;
+        text-shadow: 0 1px 8px rgba(251, 245, 232, 0.95);
+    }
+
+    #welcome .invitation-cover > img {
+        width: 9.75rem;
+        height: 9.75rem;
+        border-radius: var(--invitation-frame) !important;
+        border: 3px solid #c49a45 !important;
+        box-shadow:
+            0 0 0 4px rgba(247, 239, 222, 0.92),
+            0 0 0 5.5px rgba(196, 154, 69, 0.75),
+            0 12px 28px rgba(74, 9, 17, 0.28) !important;
+        margin-bottom: 0.9rem !important;
+    }
+
+    #welcome .invitation-cover > h2:nth-of-type(2) {
+        font-family: 'Sacramento', 'Cormorant Garamond', cursive !important;
+        font-size: 2.6rem !important;
+        color: #6e0f19 !important;
+        margin-bottom: 0.4rem !important;
+        text-shadow: 0 1px 10px rgba(251, 245, 232, 0.96);
+    }
+
+    #welcome #guest-name {
+        color: #3b2019;
+        font-weight: 500;
+        text-shadow: 0 1px 6px rgba(251, 245, 232, 0.95);
+    }
+
+    #welcome .btn,
+    #button-calendar {
+        background: linear-gradient(135deg, #8b1623 0%, #5e0b15 100%) !important;
+        border: 1.5px solid #d4ae5e !important;
+        color: #fbf4e4 !important;
+        border-radius: 999px !important;
+        letter-spacing: 0.04em;
+        box-shadow:
+            0 8px 20px rgba(74, 9, 17, 0.34),
+            inset 0 1px 0 rgba(255, 233, 184, 0.35) !important;
+    }
+
+    #welcome .btn {
+        padding: 0.5rem 1.5rem;
+    }
+
+    #welcome .cover-template-label {
+        color: #4f2a20;
+        font-weight: 600;
+        text-shadow: 0 1px 6px rgba(251, 245, 232, 0.96);
+        margin-top: 0.85rem;
+    }
+
+    #welcome .cover-template-picker {
+        background-color: rgba(251, 245, 232, 0.92);
+        border: 1px solid #b88c38;
+        color: #4a1e18;
+        border-radius: 999px;
+        padding: 0.3rem 0.9rem;
+        font-size: 0.85rem;
+    }
+
+    /* Desktop Left Panel */
+    #root > .d-sm-block > .bg-white-black {
+        background: radial-gradient(circle at 50% 40%, #630d18 0%, #38060d 72%, #240308 100%) !important;
+        color: #fbf4e4 !important;
+    }
+
+    #root > .d-sm-block > .bg-white-black::after {
+        content: "";
+        position: absolute;
+        inset: 1.25rem;
+        border: 1px solid rgba(196, 154, 69, 0.45);
+        outline: 1px solid rgba(196, 154, 69, 0.22);
+        outline-offset: -0.4rem;
+        border-radius: 1.25rem;
+        pointer-events: none;
+    }
+
+    #root > .d-sm-block .bg-overlay-auto {
+        position: relative;
+        z-index: 1;
+        background-color: rgba(246, 236, 216, 0.9) !important;
+        color: #3b2019 !important;
+        border: 1.5px solid #c49a45 !important;
+        outline: 1px solid rgba(196, 154, 69, 0.5);
+        outline-offset: -0.35rem;
+        box-shadow: 0 18px 44px rgba(20, 2, 5, 0.55);
+        padding-inline: 2.5rem !important;
+    }
+
+    #root > .d-sm-block .bg-overlay-auto p {
+        font-family: 'Cormorant Garamond', Georgia, serif;
+        font-size: 1.15rem !important;
+        font-weight: 600;
+        color: #542820;
+    }
+
+    /* Home Hero Section */
+    #home {
+        background-color: #f4ead4 !important;
+        background-image:
+            radial-gradient(ellipse 88% 52% at 50% 48%, rgba(246, 237, 218, 0.82) 0%, rgba(246, 237, 218, 0.42) 56%, rgba(246, 237, 218, 0) 88%),
+            url("../assets/images/theme-keraton-bg.jpg") !important;
+        background-position: center, center top !important;
+        background-size: 100% 100%, cover !important;
+        background-repeat: no-repeat !important;
+    }
+
+    #home > .bg-cover-home {
+        opacity: 0 !important;
+    }
+
+    #home > .position-relative {
+        padding-top: 5.75rem;
+        padding-bottom: 4.5rem;
+        backdrop-filter: none !important;
+    }
+
+    #root #home h1.font-esthetic {
+        font-family: 'Cormorant Garamond', Georgia, serif !important;
+        font-size: 1.25rem !important;
+        font-weight: 700 !important;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: #7a121d !important;
+        padding-top: 1.25rem !important;
+        padding-bottom: 0.75rem !important;
+        text-shadow: 0 1px 8px rgba(251, 245, 232, 0.95);
+    }
+
+    #home .img-center-crop {
+        border: 3px solid #c49a45 !important;
+        box-shadow:
+            0 0 0 4px rgba(247, 239, 222, 0.92),
+            0 0 0 5.5px rgba(196, 154, 69, 0.75),
+            0 12px 26px rgba(74, 9, 17, 0.26) !important;
+    }
+
+    #home #couple-names {
+        font-size: 2.6rem !important;
+        color: #6e0f19 !important;
+        text-shadow: 0 1px 10px rgba(251, 245, 232, 0.96);
+    }
+
+    #home p {
+        color: #3b2019 !important;
+        font-weight: 500;
+        text-shadow: 0 1px 6px rgba(251, 245, 232, 0.95);
+    }
+
+    #home .mouse-animation {
+        border-color: #7a121d !important;
+        opacity: 0.85 !important;
+        background-color: rgba(251, 245, 232, 0.65);
+    }
+
+    #home .scroll-animation {
+        background-color: #7a121d !important;
+    }
+
+    /* Inner Sections with Vintage Batik Kawung Parchment */
+    #root main .bg-white-black {
+        background-color: #f4ead4;
+        background-image:
+            linear-gradient(rgba(244, 234, 212, 0.25), rgba(244, 234, 212, 0.25)),
+            url("../assets/images/theme-keraton-parchment.jpg");
+        background-size: 100% auto;
+        background-position: center top;
+        background-repeat: repeat-y;
+        color: #3b2019;
+    }
+
+    #root main .bg-light-dark:not(#home) {
+        background-color: #ebdcc0;
+        background-image:
+            linear-gradient(rgba(235, 220, 192, 0.44), rgba(235, 220, 192, 0.44)),
+            url("../assets/images/theme-keraton-parchment.jpg");
+        background-size: 100% auto;
+        background-position: center top;
+        background-repeat: repeat-y;
+        color: #3b2019;
+    }
+
+    #root .color-theme-svg {
+        color: #f3e8d0;
+        background-color: #ecdcbe;
+    }
+
+    /* Typography & Accents */
+    #root .font-arabic {
+        color: #6e0f19;
+    }
+
+    #root .text-theme-auto {
+        color: #5b2d22 !important;
+    }
+
+    #root .text-secondary {
+        color: #6d4739 !important;
+    }
+
+    #root main a:not(.btn):not(.nav-link) {
+        color: #7a121d;
+    }
+
+    #root svg[data-class="animate-love"] {
+        color: #931c2b;
+    }
+
+    /* Bride & Groom Gilded Portraits */
+    #bride .img-center-crop {
+        border: 3px solid #c49a45 !important;
+        box-shadow:
+            0 0 0 4px rgba(247, 239, 222, 0.9),
+            0 0 0 5.5px rgba(196, 154, 69, 0.7),
+            0 12px 24px rgba(74, 9, 17, 0.2) !important;
+    }
+
+    /* Cards, Panels & Borders */
+    #root .bg-theme-auto,
+    #gallery .border,
+    #wedding-date > .container > .border,
+    #comment .border {
+        background-color: rgba(252, 246, 234, 0.88) !important;
+        color: #3b2019 !important;
+        border: 1px solid rgba(196, 154, 69, 0.68) !important;
+        box-shadow: 0 8px 24px rgba(74, 9, 17, 0.09) !important;
+    }
+
+    /* Kartu Lokasi & Tombol Google Maps yang Menonjol */
+    .maps-location-card {
+        border: 1.5px solid #c49a45 !important;
+        outline: 1px solid rgba(196, 154, 69, 0.35);
+        outline-offset: -0.35rem;
+    }
+
+    .maps-kicker {
+        color: #9e7428;
+    }
+
+    .maps-embed-frame {
+        border: 1.5px solid rgba(196, 154, 69, 0.7);
+        box-shadow: 0 4px 14px rgba(74, 9, 17, 0.12);
+        background-color: #ebdcc0;
+    }
+
+    .maps-embed-frame iframe {
+        display: block;
+        width: 100%;
+        height: 13.5rem;
+        border: 0;
+    }
+
+    .btn-maps-primary {
+        background: linear-gradient(135deg, #8b1623 0%, #5e0b15 100%) !important;
+        border: 1.5px solid #d4ae5e !important;
+        color: #fbf4e4 !important;
+        font-size: 0.92rem;
+        letter-spacing: 0.02em;
+        box-shadow:
+            0 8px 20px rgba(74, 9, 17, 0.3),
+            inset 0 1px 0 rgba(255, 233, 184, 0.35) !important;
+    }
+
+    .btn-maps-primary:hover {
+        filter: brightness(1.08);
+        color: #ffffff !important;
+    }
+
+    #root .bg-overlay-auto {
+        background-color: rgba(246, 237, 218, 0.78);
+    }
+
+    #root hr {
+        border-color: rgba(196, 154, 69, 0.55) !important;
+    }
+
+    /* Love Story Timeline */
+    #root p.rounded-circle.border-secondary {
+        background-color: #7a121d !important;
+        color: #fbf4e4 !important;
+        border-color: #c49a45 !important;
+    }
+
+    #wedding-date .rounded-circle.border-secondary {
+        border-color: rgba(196, 154, 69, 0.75) !important;
+    }
+
+    /* Countdown Numerals */
+    #day, #hour, #minute, #second {
+        font-family: 'Cormorant Garamond', Georgia, serif;
+        font-weight: 700;
+        color: #7a121d;
+    }
+
+    /* Buttons & Form Inputs */
+    #root .btn-outline-auto {
+        --bs-btn-color: #7a121d;
+        --bs-btn-border-color: #b88c38;
+        --bs-btn-bg: rgba(252, 246, 234, 0.75);
+        --bs-btn-hover-color: #fbf4e4;
+        --bs-btn-hover-bg: #7a121d;
+        --bs-btn-hover-border-color: #c49a45;
+        --bs-btn-active-color: #fbf4e4;
+        --bs-btn-active-bg: #5e0b15;
+        --bs-btn-active-border-color: #c49a45;
+    }
+
+    #root .btn-primary {
+        background: linear-gradient(135deg, #8b1623 0%, #5e0b15 100%);
+        border-color: #c49a45;
+        color: #fbf4e4;
+    }
+
+    #root .form-control,
+    #root .form-select {
+        background-color: rgba(255, 250, 241, 0.95);
+        border-color: rgba(196, 154, 69, 0.65);
+        color: #3b2019;
+    }
+
+    #root .form-control:focus,
+    #root .form-select:focus {
+        border-color: #7a121d;
+        box-shadow: 0 0 0 0.2rem rgba(122, 18, 29, 0.18);
+    }
+
+    /* Gallery Controls */
+    #gallery .carousel-control-prev-icon,
+    #gallery .carousel-control-next-icon {
+        background-color: rgba(92, 12, 22, 0.72);
+        border: 1px solid rgba(212, 174, 94, 0.75);
+    }
+
+    #gallery .carousel-indicators {
+        background-color: rgba(83, 10, 19, 0.58);
+        border: 1px solid rgba(212, 174, 94, 0.55);
+    }
+
+    /* Closing Section Joglo & Roses Footer Vignette */
+    .end-of-invitation {
+        position: relative;
+        overflow: hidden;
+        padding-bottom: 10.5rem !important;
+    }
+
+    .end-of-invitation > .container {
+        position: relative;
+        z-index: 1;
+    }
+
+    .end-of-invitation::after {
+        content: "";
+        position: absolute;
+        inset: auto 0 0 0;
+        height: 12.5rem;
+        background: url("../assets/images/theme-keraton-bg.jpg") center bottom / 100% auto no-repeat;
+        mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.75) 36%, black 66%);
+        pointer-events: none;
+        z-index: 0;
+    }
+
+    /* Bottom Royal Maroon Navbar & Floating Buttons */
+    #navbar-menu {
+        background: linear-gradient(180deg, rgba(96, 13, 23, 0.96) 0%, rgba(62, 7, 14, 0.98) 100%) !important;
+        border-top: 1.5px solid #c49a45 !important;
+    }
+
+    #navbar-menu .nav-link {
+        color: rgba(247, 232, 198, 0.76) !important;
+    }
+
+    #navbar-menu .nav-link.active,
+    #navbar-menu .nav-link:hover {
+        color: #f5d487 !important;
+    }
+
+    #button-theme,
+    #button-music {
+        background-color: rgba(88, 12, 22, 0.9) !important;
+        border-color: #c49a45 !important;
+        color: #f7e7c2 !important;
+    }
+}
+
+@media (max-height: 680px) {
+    html[data-template="keraton"] #welcome .invitation-cover {
+        padding-top: 6rem;
+        padding-bottom: 4.25rem;
+    }
+
+    html[data-template="keraton"] #welcome .invitation-cover > img {
+        width: 7.5rem;
+        height: 7.5rem;
+    }
+}

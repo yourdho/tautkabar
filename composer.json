@@ -1,0 +1,17 @@
+{
+    "name": "undangan/pernikahan",
+    "type": "project",
+    "description": "Undangan pernikahan Laravel dengan pilihan tema.",
+    "license": "MIT",
+    "require": {
+        "php": "^8.2",
+        "laravel/framework": "^12.0"
+    },
+    "autoload": {"psr-4": {"App\\": "app/"}},
+    "scripts": {
+        "post-autoload-dump": [
+            "Illuminate\\Foundation\\ComposerScripts::postAutoloadDump",
+            "@php artisan package:discover --ansi"
+        ]
+    }
+}

@@ -133,6 +133,7 @@ export const cacheWrapper = (cacheName) => {
 
         return Date.now() > expTime ? null : res;
     });
+    };
 
     /**
      * @param {string|URL} input 
